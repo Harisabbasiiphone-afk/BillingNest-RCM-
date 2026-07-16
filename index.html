@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillingNest RCM | Medical Billing &amp; Revenue Cycle Management</title>
+<meta name="description" content="BillingNest RCM helps healthcare providers across the USA maximize collections, reduce denials, and streamline their revenue cycle with pricing starting at just 2.99%.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2314304f'/%3E%3Cpath d='M7 40 Q15 29 23 37 Q31 27 39 37 Q47 29 55 40 Q55 47 31 47 Q7 47 7 40 Z' fill='%23ffffff' opacity='0.95'/%3E%3Cellipse cx='25' cy='27' rx='12' ry='10' fill='%23ffffff'/%3E%3Ccircle cx='37' cy='19' r='7' fill='%23ffffff'/%3E%3Cpath d='M44 19 L51 17 L45 23 Z' fill='%23ffd76e'/%3E%3Cpath d='M16 23 Q24 13 32 23 Q24 27 16 23 Z' fill='%231ea495' opacity='0.5'/%3E%3Ccircle cx='39' cy='17' r='1.5' fill='%2314304f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --navy:#14304f;
+    --navy-dark:#0c2038;
+    --navy-darker:#081627;
+    --teal:#1ea495;
+    --teal-dark:#178073;
+    --teal-light:#e6f5f2;
+    --bg-tint:#eaf3fb;
+    --text-dark:#1a2b3c;
+    --text-gray:#5f6f80;
+    --border-color:#e3eaf1;
+    --bg-alt:#f7fafc;
+    --white:#ffffff;
+    --star-gold:#f5a623;
+    --shadow-sm:0 2px 10px rgba(20,48,79,0.07);
+    --shadow-md:0 14px 34px rgba(20,48,79,0.12);
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--text-dark);
+    line-height:1.65;
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    color:var(--navy);
+    line-height:1.18;
+    margin:0;
+  }
+  p{margin:0;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;margin:0;padding:0;}
+  button{font-family:inherit;}
+  .container{max-width:1220px;margin:0 auto;padding:0 24px;}
+  section{scroll-margin-top:88px;}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:0.001ms !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--teal-light);color:var(--teal-dark);
+    font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 16px;border-radius:20px;margin-bottom:16px;
+  }
+  .section-head{text-align:center;max-width:640px;margin:0 auto 48px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px;}
+  .section-head p{color:var(--text-gray);font-size:16px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:var(--radius-sm);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;
+    border:1.5px solid transparent;cursor:pointer;transition:all .25s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--navy-dark);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .btn-outline{background:#fff;border-color:var(--navy);color:var(--navy);}
+  .btn-outline:hover{background:var(--navy);color:#fff;}
+  .btn-teal{background:var(--teal);color:#fff;}
+  .btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .btn-white-outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;}
+  .btn-white-outline:hover{background:#fff;color:var(--navy);border-color:#fff;}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--border-color);}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;}
+  .logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+  .logo-icon{
+    width:44px;height:44px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--teal),var(--navy));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;
+  }
+  .logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18.5px;color:var(--navy);line-height:1.15;}
+  .logo-sub{display:block;color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.09em;}
+  .main-nav{display:flex;align-items:center;gap:26px;}
+  .main-nav>a, .nav-dropdown>a{
+    font-size:14.5px;font-weight:500;color:#3a4657;display:flex;align-items:center;gap:5px;
+    padding:8px 0;
+  }
+  .main-nav>a:hover, .nav-dropdown>a:hover{color:var(--navy);}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown>a i{font-size:10px;transition:transform .2s ease;}
+  .nav-dropdown:hover>a i{transform:rotate(180deg);}
+  .dropdown-menu{
+    position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
+    background:#fff;border:1px solid var(--border-color);border-radius:12px;box-shadow:var(--shadow-md);
+    padding:10px;min-width:220px;opacity:0;visibility:hidden;transition:opacity .2s ease,top .2s ease;
+  }
+  .nav-dropdown:hover .dropdown-menu{opacity:1;visibility:visible;top:calc(100% + 6px);}
+  .dropdown-menu a{display:block;padding:10px 14px;border-radius:7px;font-size:14px;color:#3a4657;}
+  .dropdown-menu a:hover{background:var(--bg-alt);color:var(--teal-dark);}
+  .header-actions{display:flex;align-items:center;gap:22px;flex-shrink:0;}
+  .header-phone{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:14.5px;font-family:'Plus Jakarta Sans',sans-serif;}
+  .header-phone i{color:var(--teal);}
+  .mobile-toggle{display:none;background:none;border:none;font-size:22px;color:var(--navy);cursor:pointer;padding:4px;}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--bg-tint) 0%,#ffffff 100%);padding:64px 0 44px;overflow:hidden;}
+  .hero-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin-bottom:20px;letter-spacing:-.01em;}
+  .hero-lead{font-size:17px;color:var(--text-gray);max-width:500px;margin-bottom:30px;}
+  .hero-lead strong{color:var(--teal-dark);}
+  .hero-buttons{display:flex;gap:16px;margin-bottom:38px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:26px;flex-wrap:wrap;}
+  .hero-stat{display:flex;align-items:center;gap:11px;}
+  .hero-stat i{
+    color:var(--teal);background:var(--teal-light);font-size:17px;
+    width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .hero-stat strong{display:block;font-size:15.5px;color:var(--navy);font-family:'Plus Jakarta Sans',sans-serif;}
+  .hero-stat span{font-size:12px;color:var(--text-gray);}
+
+  .hero-visual{position:relative;}
+  .hero-visual::before{
+    content:"";position:absolute;top:-8%;right:-10%;width:105%;height:115%;z-index:0;
+    background:radial-gradient(circle, rgba(30,164,149,0.22) 0%, rgba(20,48,79,0.09) 55%, transparent 72%);
+    border-radius:50%;
+  }
+  .hero-visual .dots-decor-hero{position:absolute;top:-20px;left:-16px;width:96px;height:96px;z-index:0;
+    background-image:radial-gradient(var(--teal) 2.2px, transparent 2.2px);background-size:16px 16px;opacity:.5;
+  }
+  .hero-illustration{
+    position:relative;z-index:1;width:100%;aspect-ratio:1/1;object-fit:cover;
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-md);background:#fff;
+  }
+  .floating-card{
+    position:absolute;z-index:2;top:8%;left:-8%;background:#fff;border-radius:var(--radius-md);
+    box-shadow:var(--shadow-md);padding:16px 18px;max-width:190px;
+  }
+  .floating-card .fc-icon{
+    color:var(--teal);background:var(--teal-light);width:34px;height:34px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:15px;
+  }
+  .floating-card strong{display:block;font-size:13.5px;color:var(--navy);margin-bottom:8px;}
+  .floating-card .fc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .floating-card .fc-row span{font-size:12px;font-weight:700;color:var(--text-dark);}
+  .floating-card .fc-row small{font-size:10.5px;color:var(--text-gray);}
+  .floating-card .fc-row i{color:var(--teal);}
+
+  /* ---------- services ---------- */
+  .services{padding:88px 0;}
+  .services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;}
+  .service-card{
+    background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-md);
+    padding:26px 18px;text-align:center;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:transparent;}
+  .service-card .sc-icon{
+    width:54px;height:54px;border-radius:14px;margin:0 auto 16px;
+    background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .service-card h3{font-size:15.5px;margin-bottom:9px;}
+  .service-card p{font-size:13px;color:var(--text-gray);}
+
+  /* ---------- why choose us ---------- */
+  .why-choose{padding:88px 0;background:var(--bg-alt);}
+  .why-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .why-visual{position:relative;}
+  .why-visual .dots-decor{
+    position:absolute;top:-22px;left:-22px;width:96px;height:96px;z-index:0;
+    background-image:radial-gradient(var(--teal) 2.2px, transparent 2.2px);
+    background-size:16px 16px;opacity:.5;
+  }
+  .why-illustration{
+    position:relative;z-index:1;width:100%;aspect-ratio:4/3.3;object-fit:cover;
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-md);background:#fff;
+  }
+  .why-content h2{font-size:clamp(26px,3.2vw,35px);margin-bottom:16px;}
+  .why-content>p{color:var(--text-gray);margin-bottom:30px;max-width:480px;}
+  .checklist{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;
+    gap:16px 26px;margin-bottom:34px;
+  }
+  .checklist li{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text-dark);font-size:14.5px;}
+  .checklist li i{color:var(--teal);font-size:17px;flex-shrink:0;}
+
+  /* ---------- stats bar ---------- */
+  .stats-bar{background:var(--navy);padding:42px 0;}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+  .stat-block{display:flex;align-items:center;gap:14px;justify-content:center;}
+  .stat-block i{
+    font-size:21px;color:var(--teal);background:rgba(255,255,255,.08);
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .stat-block strong{display:block;font-size:23px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;}
+  .stat-block span{font-size:12px;color:#aebccb;}
+
+  /* ---------- testimonials ---------- */
+  .testimonials{padding:88px 0;}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testimonial-card{
+    background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-md);
+    padding:28px;box-shadow:var(--shadow-sm);
+  }
+  .stars{color:var(--star-gold);font-size:13px;letter-spacing:3px;margin-bottom:16px;}
+  .testimonial-card .quote{font-size:14.5px;color:#3a4657;margin-bottom:24px;min-height:84px;}
+  .testimonial-author{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--teal-light);
+    flex-shrink:0;border:1px solid var(--border-color);
+  }
+  .testimonial-author strong{display:block;font-size:14.5px;color:var(--navy);}
+  .testimonial-author span{font-size:12.5px;color:var(--text-gray);}
+  .carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:38px;}
+  .carousel-dots button{
+    width:9px;height:9px;border-radius:5px;border:none;background:var(--border-color);
+    cursor:pointer;padding:0;transition:all .2s ease;
+  }
+  .carousel-dots button.active{background:var(--navy);width:26px;}
+
+  /* ---------- cta bar ---------- */
+  .cta-bar{padding:52px 0;background:var(--bg-tint);}
+  .cta-inner{display:grid;grid-template-columns:0.85fr 1.3fr 0.85fr;gap:36px;align-items:center;}
+  .cta-side{display:flex;gap:15px;}
+  .cta-side .icon-circle{
+    width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:19px;flex-shrink:0;
+  }
+  .cta-side.location .icon-circle{background:var(--navy);}
+  .cta-side.security .icon-circle{background:var(--teal);}
+  .cta-side strong{display:block;color:var(--navy);font-size:15px;margin-bottom:5px;font-family:'Plus Jakarta Sans',sans-serif;}
+  .cta-side p{font-size:13px;color:var(--text-gray);}
+  .cta-center{text-align:center;}
+  .cta-center h2{font-size:clamp(22px,2.8vw,29px);margin-bottom:10px;}
+  .cta-center p{color:var(--text-gray);margin-bottom:22px;}
+  .cta-center .hero-buttons{justify-content:center;margin-bottom:0;}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--navy-dark);color:#aebccb;padding:64px 0 0;}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.25fr;gap:32px;padding-bottom:44px;}
+  .footer-about p{font-size:13.5px;color:#8fa0b2;margin:16px 0 22px;line-height:1.75;}
+  .footer-about .logo-text{color:#fff;}
+  .footer-social{display:flex;gap:10px;}
+  .footer-social a{
+    width:36px;height:36px;border-radius:50%;border:1px solid #2c3f55;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:13.5px;transition:all .2s ease;
+  }
+  .footer-social a:hover{background:var(--teal);border-color:var(--teal);}
+  .footer-col h4{color:#fff;font-size:15px;margin-bottom:20px;font-family:'Plus Jakarta Sans',sans-serif;}
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{font-size:13.5px;color:#8fa0b2;transition:color .2s ease;}
+  .footer-col ul li a:hover{color:var(--teal);}
+  .footer-contact li{display:flex;gap:10px;margin-bottom:15px;font-size:13.5px;color:#8fa0b2;align-items:flex-start;}
+  .footer-contact li i{color:var(--teal);margin-top:3px;width:14px;}
+  .footer-bottom{
+    border-top:1px solid #1e2f42;padding:20px 0;display:flex;justify-content:space-between;
+    align-items:center;font-size:12.5px;color:#7b8ca0;flex-wrap:wrap;gap:10px;
+  }
+  .footer-bottom .legal-links{display:flex;gap:20px;}
+  .footer-bottom .legal-links a:hover{color:#fff;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .services-grid{grid-template-columns:repeat(3,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-about{grid-column:1 / -1;}
+  }
+  @media (max-width:960px){
+    .main-nav{
+      position:fixed;top:73px;left:0;right:0;bottom:0;background:#fff;overflow-y:auto;
+      flex-direction:column;align-items:stretch;gap:2px;padding:18px 24px;
+      transform:translateX(-100%);transition:transform .3s ease;
+    }
+    .main-nav.nav-open{transform:translateX(0);}
+    .main-nav>a,.nav-dropdown>a{padding:14px 0;border-bottom:1px solid var(--bg-alt);width:100%;}
+    .dropdown-menu{
+      position:static;opacity:1;visibility:visible;box-shadow:none;border:none;
+      transform:none;display:none;padding:0 0 0 14px;
+    }
+    .nav-dropdown.open .dropdown-menu{display:block;}
+    .header-actions .header-phone{display:none;}
+    .mobile-toggle{display:flex;align-items:center;justify-content:center;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:420px;margin:0 auto 24px;}
+    .why-inner{grid-template-columns:1fr;}
+    .why-visual{max-width:420px;margin:0 auto;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .cta-inner{grid-template-columns:1fr;text-align:center;}
+    .cta-side{justify-content:center;text-align:left;}
+  }
+  @media (max-width:640px){
+    .header-inner{padding:12px 20px;}
+    .logo-text{font-size:16.5px;}
+    .header-actions .btn{padding:11px 16px;font-size:13px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .checklist{grid-template-columns:1fr;grid-auto-flow:row;}
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+    .hero-buttons,.cta-center .hero-buttons{flex-direction:column;align-items:stretch;}
+    .floating-card{max-width:160px;padding:12px 14px;left:2%;top:4%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="logo" aria-label="BillingNest RCM home">
+      <span class="logo-icon">
+        <svg viewBox="0 0 48 48" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 30 Q11 22 17 28 Q23 20 29 28 Q35 22 41 30 Q41 35 23 35 Q5 35 5 30 Z" fill="#ffffff" opacity="0.95"/>
+          <ellipse cx="19" cy="20" rx="9" ry="7.5" fill="#ffffff"/>
+          <circle cx="28" cy="14.5" r="5.5" fill="#ffffff"/>
+          <path d="M33 14.5 L38.5 12.5 L33.5 17 Z" fill="#ffd76e"/>
+          <path d="M12 17 Q18 10 24 17 Q18 20.5 12 17 Z" fill="#cdeee8"/>
+          <circle cx="29.3" cy="12.8" r="1.1" fill="#14304f"/>
+        </svg>
+      </span>
+      <span class="logo-text">BillingNest<span class="logo-sub">RCM</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <div class="nav-dropdown">
+        <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#services">Medical Billing</a>
+          <a href="#services">Medical Coding</a>
+          <a href="#services">Claims Management</a>
+          <a href="#services">Denial Management</a>
+          <a href="#services">Payment Posting</a>
+          <a href="#services">AR Follow-up</a>
+        </div>
+      </div>
+      <a href="#specialties-list">Specialties</a>
+      <a href="#pricing">Pricing</a>
+      <div class="nav-dropdown">
+        <a href="#resources">Resources <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#">Blog</a>
+          <a href="#">Case Studies</a>
+          <a href="#">FAQs</a>
+          <a href="#">Industry Insights</a>
+        </div>
+      </div>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+17326102660" class="header-phone"><i class="fa-solid fa-phone"></i> (732) 610-2660</a>
+      <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="eyebrow"><i class="fa-solid fa-stethoscope"></i> Medical Billing &amp; Revenue Cycle Management</span>
+      <h1>Your Revenue.<br>Our Priority.</h1>
+      <p class="hero-lead">BillingNest RCM partners with healthcare providers nationwide to boost collections, cut denials, and simplify the revenue cycle — with pricing starting at just <strong>2.99%</strong>.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get a Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#services" class="btn btn-outline">View Our Services</a>
+      </div>
+      <div class="hero-stats" id="pricing">
+        <div class="hero-stat"><i class="fa-solid fa-shield-halved"></i><div><strong>2.99%</strong><span>Rates Starting at</span></div></div>
+        <div class="hero-stat"><i class="fa-solid fa-file-circle-check"></i><div><strong>98%+</strong><span>Clean Claim Rate</span></div></div>
+        <div class="hero-stat"><i class="fa-regular fa-clock"></i><div><strong>24–48 hrs</strong><span>Claim Turnaround</span></div></div>
+        <div class="hero-stat"><i class="fa-solid fa-user-shield"></i><div><strong>HIPAA</strong><span>Compliant</span></div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="dots-decor dots-decor-hero" aria-hidden="true"></div>
+      <img class="hero-illustration" src="https://images.unsplash.com/photo-1758691461888-b74515208d7a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Healthcare provider working on a laptop at a desk">
+      <div class="floating-card">
+        <div class="fc-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <strong>Increase Collections</strong>
+        <div class="fc-row"><span>More Revenue</span></div>
+        <div class="fc-row"><small>Healthy Practice</small><i class="fa-solid fa-arrow-trend-up"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Comprehensive RCM Solutions</h2>
+      <p>End-to-end revenue cycle management built around the needs of your practice.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <h3>Medical Billing</h3>
+        <p>Accurate, timely billing that keeps reimbursements coming and cash flow healthy.</p>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-file-medical"></i></div>
+        <h3>Medical Coding</h3>
+        <p>ICD-10, CPT, and HCPCS coding handled by certified coding specialists.</p>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-list-check"></i></div>
+        <h3>Claims Management</h3>
+        <p>Clean claims — thoroughly scrubbed, submitted, and tracked through to payment.</p>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+        <h3>Denial Management</h3>
+        <p>We identify, investigate, and resolve denials to recover revenue you're owed.</p>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+        <h3>Payment Posting</h3>
+        <p>Precise ERA/EOB posting and reconciliation you can rely on.</p>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon"><i class="fa-solid fa-arrow-rotate-right"></i></div>
+        <h3>AR Follow-up</h3>
+        <p>Persistent follow-up on aging accounts to keep collections moving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why-choose" id="about">
+  <div class="container why-inner">
+    <div class="why-visual">
+      <div class="dots-decor" aria-hidden="true"></div>
+      <img class="why-illustration" src="https://images.unsplash.com/photo-1758691463203-cce9d415b2b5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Two clinicians reviewing patient results together on a tablet">
+    </div>
+    <div class="why-content">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>More Collections. Less Stress.</h2>
+      <p>We pair technology, expertise, and transparency to deliver measurable results for your practice.</p>
+      <ul class="checklist">
+        <li><i class="fa-solid fa-circle-check"></i> Transparent pricing starting at 2.99%</li>
+        <li><i class="fa-solid fa-circle-check"></i> Dedicated account manager</li>
+        <li><i class="fa-solid fa-circle-check"></i> Advanced technology &amp; reporting</li>
+        <li><i class="fa-solid fa-circle-check"></i> Proven denial management process</li>
+        <li><i class="fa-solid fa-circle-check"></i> HIPAA-compliant &amp; secure</li>
+        <li><i class="fa-solid fa-circle-check"></i> Serving practices across the USA</li>
+      </ul>
+      <a href="#contact" class="btn btn-teal">Learn More About Us <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAR ============ -->
+<section class="stats-bar">
+  <div class="container stats-grid">
+    <div class="stat-block"><i class="fa-solid fa-award"></i><div><strong>98%+</strong><span>Clean Claim Rate</span></div></div>
+    <div class="stat-block"><i class="fa-regular fa-clock"></i><div><strong>24–48 hrs</strong><span>Claim Turnaround Time</span></div></div>
+    <div class="stat-block"><i class="fa-solid fa-arrow-trend-up"></i><div><strong>30%+</strong><span>Increase in Collections</span></div></div>
+    <div class="stat-block"><i class="fa-solid fa-shield-halved"></i><div><strong>&lt;2%</strong><span>Denial Rate</span></div></div>
+    <div class="stat-block"><i class="fa-solid fa-users"></i><div><strong>500+</strong><span>Happy Clients</span></div></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What Our Clients Say</span>
+      <h2>Trusted by Healthcare Providers Nationwide</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-page="1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"Working with BillingNest RCM has transformed our reimbursement cycle. Their team is responsive, knowledgeable, and genuinely invested in our success."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. Sarah Mitchell">
+          <div><strong>Dr. Sarah Mitchell</strong><span>Family Practice, Texas</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-page="1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"Our denial rate dropped significantly after we partnered with BillingNest RCM. I recommend their services without hesitation."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. James Anderson">
+          <div><strong>Dr. James Anderson</strong><span>Internal Medicine, Florida</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-page="1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"Professional, transparent, and efficient. They manage our billing so we can stay focused on our patients."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. Priya Patel">
+          <div><strong>Dr. Priya Patel</strong><span>Cardiology, New York</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-page="2" style="display:none;">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"The transition was seamless, and our collections improved within the first quarter. Communication has been excellent throughout."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. Michael Chen">
+          <div><strong>Dr. Michael Chen</strong><span>Pediatrics, California</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-page="2" style="display:none;">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"They caught billing errors we didn't know existed and got our AR under control. Couldn't ask for a better partner."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. Emily Rodriguez">
+          <div><strong>Dr. Emily Rodriguez</strong><span>Orthopedics, Illinois</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-page="2" style="display:none;">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"Reliable, thorough, and easy to reach whenever we have questions. Our practice runs smoother because of them."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Dr. Robert Kim">
+          <div><strong>Dr. Robert Kim</strong><span>Dermatology, Washington</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <button class="active" data-page="1" aria-label="Show testimonials page 1"></button>
+      <button data-page="2" aria-label="Show testimonials page 2"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAR ============ -->
+<section class="cta-bar" id="contact">
+  <div class="container cta-inner">
+    <div class="cta-side location">
+      <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+      <div>
+        <strong>Edison, New Jersey</strong>
+        <p>Proudly based in Edison, NJ, serving healthcare providers across the United States.</p>
+      </div>
+    </div>
+    <div class="cta-center">
+      <h2>Ready to Improve Your Revenue Cycle?</h2>
+      <p>Let's talk about how BillingNest RCM can help your practice thrive.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+        <a href="tel:+17326102660" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call Us (732) 610-2660</a>
+      </div>
+    </div>
+    <div class="cta-side security">
+      <div class="icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <strong>Your data is safe with us.</strong>
+        <p>We follow strict security protocols and HIPAA compliance standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#home" class="logo">
+          <span class="logo-icon">
+            <svg viewBox="0 0 48 48" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 30 Q11 22 17 28 Q23 20 29 28 Q35 22 41 30 Q41 35 23 35 Q5 35 5 30 Z" fill="#ffffff" opacity="0.95"/>
+              <ellipse cx="19" cy="20" rx="9" ry="7.5" fill="#ffffff"/>
+              <circle cx="28" cy="14.5" r="5.5" fill="#ffffff"/>
+              <path d="M33 14.5 L38.5 12.5 L33.5 17 Z" fill="#ffd76e"/>
+              <path d="M12 17 Q18 10 24 17 Q18 20.5 12 17 Z" fill="#cdeee8"/>
+              <circle cx="29.3" cy="12.8" r="1.1" fill="#14304f"/>
+            </svg>
+          </span>
+          <span class="logo-text">BillingNest<span class="logo-sub">RCM</span></span>
+        </a>
+        <p>BillingNest RCM is a medical billing and revenue cycle management company dedicated to helping healthcare providers maximize revenue and streamline operations.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="mailto:info@billingnestrcm.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#specialties-list">Specialties</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#services">Medical Billing</a></li>
+          <li><a href="#services">Medical Coding</a></li>
+          <li><a href="#services">Claims Management</a></li>
+          <li><a href="#services">Denial Management</a></li>
+          <li><a href="#services">Payment Posting</a></li>
+          <li><a href="#services">AR Follow-up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" id="specialties-list">
+        <h4>Specialties</h4>
+        <ul>
+          <li><a href="#">Cardiology</a></li>
+          <li><a href="#">Internal Medicine</a></li>
+          <li><a href="#">Pediatrics</a></li>
+          <li><a href="#">Orthopedics</a></li>
+          <li><a href="#">Dermatology</a></li>
+          <li><a href="#">View All Specialties</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> 135 Edison Avenue, Edison, NJ 08817, USA</li>
+          <li><i class="fa-solid fa-phone"></i> (732) 610-2660</li>
+          <li><i class="fa-solid fa-envelope"></i> info@billingnestrcm.com</li>
+          <li><i class="fa-solid fa-globe"></i> www.billingnestrcm.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> BillingNest RCM. All Rights Reserved.</span>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('mobileToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('nav-open');
+    const icon = toggle.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-xmark');
+  });
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('nav-open');
+      const icon = toggle.querySelector('i');
+      icon.classList.add('fa-bars');
+      icon.classList.remove('fa-xmark');
+    });
+  });
+  // allow tap-to-open on the two dropdowns for touch/mobile
+  document.querySelectorAll('.nav-dropdown > a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (window.innerWidth <= 960) {
+        e.preventDefault();
+        a.parentElement.classList.toggle('open');
+      }
+    });
+  });
+
+  const dots = document.querySelectorAll('.carousel-dots button');
+  const cards = document.querySelectorAll('.testimonial-card');
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const page = dot.dataset.page;
+      dots.forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      cards.forEach(c => { c.style.display = (c.dataset.page === page) ? '' : 'none'; });
+    });
+  });
+</script>
+</body>
+</html>
